@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf8">
+<link rel="stylesheet" href="./spec.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/8.4/styles/github.min.css">
+<script src="./spec.js"></script>
+<pre class="metadata">
+title: Object.associateBy and Map.associateBy
+stage: 0
+contributors: Artem Korniev
+</pre>
+
+<emu-intro id="intro">
+  <h1>Introduction</h1>
+  <p>This proposal adds `Object.associateBy` and `Map.associateBy` static methods to the ECMAScript standard library. These methods create a keyed object or Map from an iterable, where each element is associated with a key derived from a callback function.</p>
+  <p>This is the singular counterpart to `Object.groupBy` / `Map.groupBy` (ES2024): where `groupBy` maps each key to an array of elements, `associateBy` maps each key to a single element.</p>
+</emu-intro>
+
+<emu-clause id="sec-associateby">
+  <h1>Proposed API</h1>
+  <p>`Object.associateBy ( _items_, _callbackfn_ )` — returns a null-prototype object keyed by the result of _callbackfn_ for each element of _items_.</p>
+  <p>`Map.associateBy ( _items_, _callbackfn_ )` — returns a Map keyed by the result of _callbackfn_ for each element of _items_.</p>
+  <p>If multiple elements produce the same key, the last element overwrites the previous one.</p>
+  <emu-note>
+    <p>Formal specification text will be provided at Stage 1/2.</p>
+  </emu-note>
+</emu-clause>
